@@ -1,0 +1,27 @@
+/* KORA — shared presentation rules (Tailwind handles layout/utilities) */
+
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: #F1EEE7; }
+::-webkit-scrollbar-thumb { background: #111111; }
+
+body {
+    background-color: #F1EEE7;
+    color: #111111;
+    font-family: 'Space Grotesk', sans-serif;
+    overflow-x: hidden;
+}
+
+/* The fixed announcement strip (32px) + header (80px) = 112px */
+.page-shell { padding-top: 112px; min-height: 100vh; }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+.accordion-body { display: none; }
+.accordion.open .accordion-body { display: block; }
+.accordion.open .accordion-plus { transform: rotate(45deg); }
+
+.fade-in { animation: kora-fade .35s ease both; }
+@keyframes kora-fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+input:focus, select:focus, textarea:focus { outline: none; }
